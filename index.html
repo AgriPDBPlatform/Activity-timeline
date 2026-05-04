@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events — Agri-PDB Platform</title>
+<style>
+  :root {
+    --teal-900: #04342c;
+    --teal-800: #085041;
+    --teal-700: #0f6e56;
+    --teal-600: #1d9e75;
+    --teal-100: #c5e8db;
+    --teal-50:  #e1f5ee;
+    --gold-700: #854f0b;
+    --gold-100: #f5e0b8;
+    --gold-50:  #faeeda;
+    --cream:    #f7f3e9;
+    --cream-soft: #faf7f0;
+    --surface:  #ffffff;
+    --border:   #e3ddcd;
+    --border-strong: #cfc7b3;
+    --text:     #1a2e29;
+    --text-muted: #5b6b66;
+    --text-soft:  #8b9690;
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    background: var(--cream-soft);
+    color: var(--text);
+    line-height: 1.55;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+  }
+
+  .hero {
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+  }
+  @media (max-width: 700px) {
+    .hero { grid-template-columns: 1fr; }
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--teal-700);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--teal-900);
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    color: var(--text-muted);
+    font-size: 16px;
+    max-width: 640px;
+  }
+  .hero-meta {
+    text-align: right;
+    color: var(--text-soft);
+    font-size: 13px;
+  }
+  .hero-meta strong {
+    display: block;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--teal-700);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    margin-bottom: 32px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .stat {
+    background: var(--surface);
+    padding: 18px 22px;
+  }
+  .stat-num {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--teal-800);
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 4px;
+  }
+
+  .toolbar {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto auto;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 800px) {
+    .toolbar { grid-template-columns: 1fr 1fr; }
+    .search-box { grid-column: 1 / -1; }
+  }
+  .search-box { position: relative; }
+  .search-box input {
+    width: 100%;
+    padding: 11px 14px 11px 38px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font-size: 14px;
+    background: var(--surface);
+    font-family: inherit;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .search-box input:focus {
+    border-color: var(--teal-600);
+    box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.15);
+  }
+  .search-box::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--text-soft);
+    border-radius: 50%;
+  }
+  .search-box::after {
+    content: "";
+    position: absolute;
+    left: 25px;
+    top: 24px;
+    width: 6px;
+    height: 1.5px;
+    background: var(--text-soft);
+    transform: rotate(45deg);
+  }
+
+  select {
+    padding: 11px 32px 11px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font-size: 14px;
+    background-color: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' stroke='%235b6b66' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    transition: border-color 0.15s;
+  }
+  select:focus { border-color: var(--teal-600); }
+
+  .tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab {
+    background: none;
+    border: none;
+    padding: 12px 20px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.15s, border-color 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tab:hover { color: var(--teal-700); }
+  .tab.active {
+    color: var(--teal-700);
+    border-bottom-color: var(--teal-700);
+    font-weight: 500;
+  }
+  .tab-count {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--text-muted);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+  .tab.active .tab-count {
+    background: var(--teal-50);
+    color: var(--teal-800);
+  }
+
+  .events {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .event {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 24px;
+    align-items: start;
+    transition: border-color 0.15s;
+  }
+  .event:hover { border-color: var(--border-strong); }
+  .event.upcoming {
+    border-left: 3px solid var(--teal-600);
+  }
+  @media (max-width: 600px) {
+    .event {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 18px 20px;
+    }
+  }
+
+  .date-day {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--teal-800);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .date-month {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 6px;
+    font-weight: 500;
+  }
+  .date-year {
+    font-size: 11px;
+    color: var(--text-soft);
+    margin-top: 2px;
+  }
+
+  .event-content h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 10px;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+  }
+  .event-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+    align-items: center;
+  }
+  .panelists {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .panelists strong {
+    font-weight: 500;
+    color: var(--text);
+  }
+  .event-date-text {
+    font-size: 12px;
+    color: var(--text-soft);
+    margin-left: auto;
+  }
+  @media (max-width: 600px) {
+    .event-date-text { margin-left: 0; }
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    line-height: 1.4;
+  }
+  .type-default {
+    background: var(--teal-50);
+    color: var(--teal-800);
+    border: 1px solid var(--teal-100);
+  }
+  .type-high-level {
+    background: var(--gold-50);
+    color: var(--gold-700);
+    border: 1px solid var(--gold-100);
+  }
+  .lang {
+    background: var(--cream);
+    color: var(--text-muted);
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 10px;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+  }
+  .theme {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+  }
+  .upcoming-pill {
+    background: var(--teal-700);
+    color: #fff;
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .empty {
+    text-align: center;
+    padding: 60px 20px;
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    color: var(--text-muted);
+  }
+  .empty h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .year-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 28px 0 10px;
+    font-size: 12px;
+    color: var(--teal-700);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+  }
+  .year-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .year-divider:first-of-type { margin-top: 0; }
+
+  footer {
+    margin-top: 60px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    color: var(--text-soft);
+    font-size: 13px;
+    text-align: center;
+  }
+  footer a {
+    color: var(--teal-700);
+    text-decoration: none;
+  }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Agri-PDB Platform</div>
+      <h1>Events &amp; learning sessions</h1>
+      <p>Webinars, working groups, missions and high-level convenings supporting Agricultural Public Development Banks in financing green, inclusive food systems.</p>
+    </div>
+    <div class="hero-meta">
+      <strong id="hero-num">—</strong>
+      events since 2022
+    </div>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <input type="text" id="search" placeholder="Search events, themes, panelists…">
+    </div>
+    <select id="filter-type"><option value="">All types</option></select>
+    <select id="filter-theme"><option value="">All themes</option></select>
+    <select id="filter-lang"><option value="">All languages</option></select>
+    <select id="filter-year"><option value="">All years</option></select>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-view="upcoming">Upcoming <span class="tab-count" id="count-upcoming">0</span></button>
+    <button class="tab" data-view="past">Past <span class="tab-count" id="count-past">0</span></button>
+    <button class="tab" data-view="all">All <span class="tab-count" id="count-all">0</span></button>
+  </div>
+
+  <div class="events" id="events"></div>
+
+  <footer>
+    Agri-PDB Platform Secretariat · Hosted by IFAD in partnership with AFD ·
+    <a href="https://www.agri-pdb.org/" target="_blank">agri-pdb.org</a>
+  </footer>
+</div>
+
+<script>
+const eventsData = [
+  { type: "Webinar", title: "Sharing of experience: digital solutions, how fintech can help the PDBs", date: "2022-04-01", dateLabel: "01 April 2022", lang: "", panelists: "", theme: "" },
+  { type: "Working Group", title: "Ukraine war and its consequences on food security: the role of agricultural PDBs", date: "2022-05-01", dateLabel: "01 May 2022", lang: "", panelists: "", theme: "Current affairs" },
+  { type: "Peer-to-peer Exchange", title: "Sustainability strategies: FIRA (Mexico), CAM (Morocco) & ADBC (China)", date: "2023-02-01", dateLabel: "01 February 2023", lang: "", panelists: "", theme: "" },
+  { type: "Working Group", title: "Climate Change: financing adaptation to climate change", date: "2023-02-15", dateLabel: "15 February 2023", lang: "", panelists: "", theme: "Climate Change" },
+  { type: "Working Group", title: "1st Working Group on Agroecology: how committed are agri-PDBs to agroecology?", date: "2023-12-14", dateLabel: "14–15 December 2023", lang: "", panelists: "", theme: "Agroecology" },
+  { type: "Technical Session", title: "Training on ABC-Map tool in partnership with FAO", date: "2024-03-01", dateLabel: "01 March 2024", lang: "", panelists: "", theme: "" },
+  { type: "Working Group", title: "2nd Working Group on Agroecology: integrating agroecology into the operations of agriculture PDBs", date: "2024-06-05", dateLabel: "05–06 June 2024", lang: "", panelists: "", theme: "Agroecology" },
+  { type: "Mission", title: "An assessment of the agroecological needs of BNDA Mali", date: "2024-06-01", dateLabel: "01 June 2024", lang: "EN", panelists: "", theme: "Agroecology" },
+  { type: "Mission", title: "MAIIC Malawi and Agri-PDB Platform advance agricultural finance and agroecological practices", date: "2024-07-01", dateLabel: "01 July 2024", lang: "EN", panelists: "", theme: "Agroecology" },
+  { type: "Webinar", title: "Climate adaptation bonds for agriculture resilience", date: "2024-09-26", dateLabel: "26 September 2024", lang: "EN", panelists: "", theme: "Financial Instrument" },
+  { type: "Webinar", title: "Agricultural credit: guarantee mechanisms for sub-Saharan African PDBs", date: "2024-11-06", dateLabel: "06 November 2024", lang: "FR", panelists: "", theme: "Financial Instrument" },
+  { type: "Peer-to-peer Exchange", title: "Environmental impact assessment: FIRA (Mexico) & FINAGRO (Colombia)", date: "2024-11-15", dateLabel: "15 November 2024", lang: "", panelists: "", theme: "" },
+  { type: "High-level event", title: "COP29", date: "2024-11-11", dateLabel: "11–22 November 2024", lang: "", panelists: "", theme: "" },
+  { type: "Webinar", title: "Nutrition-sensitive investments in agriculture", date: "2025-01-15", dateLabel: "15 January 2025", lang: "EN", panelists: "", theme: "Nutrition" },
+  { type: "Working Group", title: "La 3ª sesión del Grupo de Trabajo sobre Agroecología", date: "2025-02-06", dateLabel: "06 February 2025", lang: "ES", panelists: "", theme: "Agroecology" },
+  { type: "Working Group", title: "La 3ᵉ Session du Groupe de Travail sur l'Agroécologie", date: "2025-02-06", dateLabel: "06 February 2025", lang: "FR", panelists: "", theme: "Agroecology" },
+  { type: "Working Group", title: "3rd Working Group on Agroecology: the role of financial tools and PDBs", date: "2025-02-06", dateLabel: "06 February 2025", lang: "EN", panelists: "", theme: "Agroecology" },
+  { type: "High-level event", title: "5th Finance in Common Summit (FiCS)", date: "2025-02-26", dateLabel: "26–28 February 2025", lang: "", panelists: "", theme: "" },
+  { type: "Mission", title: "Mission to LBA Senegal", date: "2025-04-09", dateLabel: "9–11 April 2025", lang: "FR", panelists: "", theme: "Financial Instrument" },
+  { type: "Mission", title: "Mission to BNDA Mali", date: "2025-04-12", dateLabel: "12–15 April 2025", lang: "EN", panelists: "", theme: "Financial Instrument" },
+  { type: "Mission", title: "Mission to CDC Benin", date: "2025-04-16", dateLabel: "16–18 April 2025", lang: "FR", panelists: "", theme: "Financial Instrument" },
+  { type: "Working Group", title: "1st Working Group on Rural Financial Inclusion: how PDBs are transforming rural financial inclusion", date: "2025-04-28", dateLabel: "28 April 2025", lang: "ES", panelists: "", theme: "Rural Financial Inclusion" },
+  { type: "Working Group", title: "1st Working Group on Rural Financial Inclusion: how PDBs are transforming rural financial inclusion", date: "2025-04-29", dateLabel: "29 April 2025", lang: "EN", panelists: "", theme: "Rural Financial Inclusion" },
+  { type: "Working Group", title: "1st Working Group on Rural Financial Inclusion: how PDBs are transforming rural financial inclusion", date: "2025-06-25", dateLabel: "25 June 2025", lang: "FR", panelists: "", theme: "Rural Financial Inclusion" },
+  { type: "Peer-to-peer Exchange", title: "Agricultural financing and monitoring systems: FINAGRO (Colombia) & TADB (Tanzania)", date: "2025-07-04", dateLabel: "04 July 2025", lang: "ES", panelists: "", theme: "" },
+  { type: "Working Group", title: "2nd Working Group on Rural Financial Inclusion: how agricultural insurance drives inclusive rural finance", date: "2025-07-14", dateLabel: "14 July 2025", lang: "EN", panelists: "", theme: "Rural Financial Inclusion" },
+  { type: "Working Group", title: "2nd Working Group on Rural Financial Inclusion: how agricultural insurance drives inclusive rural finance", date: "2025-09-08", dateLabel: "08 September 2025", lang: "ES", panelists: "", theme: "Rural Financial Inclusion" },
+  { type: "Working Group", title: "2nd Working Group on Rural Financial Inclusion: how agricultural insurance drives inclusive rural finance", date: "2025-09-25", dateLabel: "25 September 2025", lang: "FR", panelists: "", theme: "Rural Financial Inclusion" },
+  { type: "High-level event", title: "Agroecology Donor Convening: exploring the potential of PDBs in agroecological transitions", date: "2025-10-17", dateLabel: "17 October 2025", lang: "EN", panelists: "", theme: "Agroecology" },
+  { type: "Webinar", title: "Rural Transformation Financing Framework (RTFF): unlocking sustainable private capital for PDBs", date: "2025-10-23", dateLabel: "23 October 2025", lang: "EN", panelists: "Sara Musa (IFAD), Malek Sahli (IFAD), Abraham Pedroza Fernandez (Climate Bonds)", theme: "Taxonomy" },
+  { type: "Peer-to-peer Exchange", title: "Learning from NABARD's agroecological and rural development practices in India: NABARD & MAIIC", date: "2025-11-03", dateLabel: "3–7 November 2025", lang: "EN", panelists: "", theme: "Agroecology" },
+  { type: "Webinar", title: "Bridging voices: farmers' perspectives and PDBs' pathways to financing agroecology", date: "2025-11-27", dateLabel: "27 November 2025", lang: "FR", panelists: "", theme: "Agroecology" },
+  { type: "Webinar", title: "Financing nature-positive agriculture: what Public Development Banks can do", date: "2025-12-03", dateLabel: "03 December 2025", lang: "EN", panelists: "", theme: "Biodiversity" },
+  { type: "Working Group", title: "Rural Finance Inclusion: a practical guide for PDBs — applying Global Findex 2025 data to rural finance", date: "2026-01-23", dateLabel: "23 January 2026", lang: "EN", panelists: "Emilio Hernandez Hernandez (World Bank), Julia Abakaeva (World Bank), Carolina Trivelli", theme: "Rural Financial Inclusion" },
+  { type: "Webinar", title: "Carbon markets & agriculture finance: building capacity, connection and action", date: "2026-01-28", dateLabel: "28 January 2026", lang: "EN", panelists: "Giulia Maria Galbiati (FAO), Elena Marchetti (FAO), Ilaria Caputo (FAO), Ivano Assenza (FAO), Alain Karsenty (CIRAD), Margaux Varenne (Hummingbirds)", theme: "Carbon market" },
+  { type: "Webinar", title: "Monthly talks on agroecology — the role of PDBs in supporting agroecological transition", date: "2026-02-05", dateLabel: "05 February 2026", lang: "EN", panelists: "Marion Michaud (EU Commission), Nihal Bounaim (Crédit Agricole Maroc), Dr. A. V. Bhavani Shankar (NABARD)", theme: "Agroecology" },
+  { type: "High-level event", title: "APRACA Regional Policy Forum", date: "2026-02-08", dateLabel: "8–12 February 2026", lang: "EN", panelists: "", theme: "" },
+  { type: "Webinar", title: "1st KPI Session FR: governance and strategic integration of impact", date: "2026-02-26", dateLabel: "26 February 2026", lang: "FR", panelists: "Nabil Kesraoui (FinDev Advisory), Nejib Ajili, Alioune Seydi (La Banque Agricole)", theme: "KPI" },
+  { type: "Webinar", title: "1st KPI Session EN: governance and strategic integration of impact", date: "2026-03-02", dateLabel: "02 March 2026", lang: "EN", panelists: "Nabil Kesraoui (FinDev Advisory), Nejib Ajili, Junetapelin Karimi (AgriFinance)", theme: "KPI" },
+  { type: "Webinar", title: "2nd KPI Session FR: tendances actuelles et défis émergents liés au développement des indicateurs clés de performance", date: "2026-03-31", dateLabel: "31 March 2026", lang: "FR", panelists: "Nabil Kesraoui (FinDev Advisory), Nejib Ajili, Assana Coulibaly (BNDA Mali)", theme: "KPI" },
+  { type: "High-level event", title: "The One Health Summit", date: "2026-04-06", dateLabel: "6–7 April 2026", lang: "EN", panelists: "", theme: "" },
+  { type: "Webinar", title: "Mainstreaming nutrition in PDB investments: entry points and the NutrInvest tool", date: "2026-04-08", dateLabel: "08 April 2026", lang: "EN", panelists: "Alioune Seydi (La Banque Agricole), Dr. Beatrice Ekesa-Onyango (IFAD), Roberta Bove (GAIN), Stella Nordhagen (GAIN), Alessandra Roversi (SDC)", theme: "Nutrition" },
+  { type: "Webinar", title: "Restoring degraded lands at scale: the Brazilian ABC model", date: "2026-04-10", dateLabel: "10 April 2026", lang: "EN", panelists: "Martial Bernoux (FAO), Marcus Cardoso Santiago (BNDES), Claude Torre (AFD)", theme: "Land Restoration" },
+  { type: "Webinar", title: "Financing nature-positive agriculture: what Public Development Banks can do", date: "2026-04-16", dateLabel: "16 April 2026", lang: "EN", panelists: "Marie-Aude Even (IFAD), Matthew Mather (IFAD), Christiane Erhinghaus (KfW), Tanvir Sultana, Jesmin Ara", theme: "Biodiversity" },
+  { type: "High-level event", title: "2026 ECOSOC Financing for Development Forum", date: "2026-04-20", dateLabel: "20–24 April 2026", lang: "EN", panelists: "", theme: "" },
+  { type: "Training", title: "Climate finance and agroecology: positive impact portfolios", date: "2026-04-20", dateLabel: "20–23 April 2026", lang: "FR", panelists: "", theme: "Agroecology" },
+  { type: "Webinar", title: "2nd KPI Session EN: impact key performance indicators — trends and emerging challenges", date: "2026-04-29", dateLabel: "29 April 2026", lang: "EN", panelists: "", theme: "KPI" },
+  { type: "Webinar", title: "Stabilising food systems in a poly-crisis: the countercyclical role of PDBs in response to the Persian Gulf crisis", date: "2026-05-13", dateLabel: "13 May 2026", lang: "EN", panelists: "", theme: "Current affairs" },
+  { type: "Webinar", title: "Insurance for Public Development Banks", date: "2026-05-17", dateLabel: "17 May 2026", lang: "", panelists: "", theme: "Financial Instrument" },
+  { type: "Webinar", title: "3rd KPI Session EN: data management for impact indicators — from manual systems to digital and advanced technologies", date: "2026-05-20", dateLabel: "20 May 2026", lang: "EN", panelists: "", theme: "KPI" }
+];
+
+const TODAY = new Date("2026-05-04");
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+let currentView = "upcoming";
+let filters = { search: "", type: "", theme: "", lang: "", year: "" };
+
+function uniqueSorted(arr) {
+  return [...new Set(arr.filter(Boolean))].sort();
+}
+
+function populateFilters() {
+  const types = uniqueSorted(eventsData.map(e => e.type));
+  const themes = uniqueSorted(eventsData.map(e => e.theme));
+  const langs = uniqueSorted(eventsData.map(e => e.lang));
+  const years = uniqueSorted(eventsData.map(e => e.date.slice(0, 4))).reverse();
+
+  types.forEach(t => document.getElementById("filter-type").innerHTML += `<option value="${t}">${t}</option>`);
+  themes.forEach(t => document.getElementById("filter-theme").innerHTML += `<option value="${t}">${t}</option>`);
+  langs.forEach(l => document.getElementById("filter-lang").innerHTML += `<option value="${l}">${l}</option>`);
+  years.forEach(y => document.getElementById("filter-year").innerHTML += `<option value="${y}">${y}</option>`);
+}
+
+function renderStats() {
+  const total = eventsData.length;
+  const themes = uniqueSorted(eventsData.map(e => e.theme)).length;
+  const types = uniqueSorted(eventsData.map(e => e.type)).length;
+  const upcoming = eventsData.filter(e => new Date(e.date) >= TODAY).length;
+
+  document.getElementById("hero-num").textContent = total;
+  document.getElementById("stats").innerHTML = `
+    <div class="stat"><div class="stat-num">${upcoming}</div><div class="stat-label">Upcoming</div></div>
+    <div class="stat"><div class="stat-num">${total}</div><div class="stat-label">Total events</div></div>
+    <div class="stat"><div class="stat-num">${themes}</div><div class="stat-label">Thematic areas</div></div>
+    <div class="stat"><div class="stat-num">${types}</div><div class="stat-label">Event types</div></div>
+  `;
+}
+
+function getFiltered() {
+  return eventsData.filter(e => {
+    if (currentView === "upcoming" && new Date(e.date) < TODAY) return false;
+    if (currentView === "past" && new Date(e.date) >= TODAY) return false;
+    if (filters.type && e.type !== filters.type) return false;
+    if (filters.theme && e.theme !== filters.theme) return false;
+    if (filters.lang && e.lang !== filters.lang) return false;
+    if (filters.year && !e.date.startsWith(filters.year)) return false;
+    if (filters.search) {
+      const q = filters.search.toLowerCase();
+      const hay = (e.title + " " + e.theme + " " + e.panelists + " " + e.type).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderEvent(e) {
+  const d = new Date(e.date);
+  const day = String(d.getDate()).padStart(2, "0");
+  const month = months[d.getMonth()];
+  const year = d.getFullYear();
+  const isUpcoming = d >= TODAY;
+
+  const typeClass = e.type === "High-level event" ? "type-high-level" : "type-default";
+  let badges = `<span class="badge ${typeClass}">${e.type}</span>`;
+  if (e.lang) badges += `<span class="badge lang">${e.lang}</span>`;
+  if (e.theme) badges += `<span class="badge theme">${e.theme}</span>`;
+  if (isUpcoming) badges += `<span class="upcoming-pill">Upcoming</span>`;
+
+  const panelists = e.panelists
+    ? `<div class="panelists"><strong>Panelists:</strong> ${e.panelists}</div>`
+    : "";
+
+  return `
+    <div class="event ${isUpcoming ? 'upcoming' : ''}">
+      <div class="date-block">
+        <div class="date-day">${day}</div>
+        <div class="date-month">${month}</div>
+        <div class="date-year">${year}</div>
+      </div>
+      <div class="event-content">
+        <h3>${e.title}</h3>
+        <div class="event-meta">${badges}<span class="event-date-text">${e.dateLabel}</span></div>
+        ${panelists}
+      </div>
+    </div>
+  `;
+}
+
+function render() {
+  renderStats();
+  const filtered = getFiltered();
+  const upcomingSorted = filtered.filter(e => new Date(e.date) >= TODAY).sort((a, b) => new Date(a.date) - new Date(b.date));
+  const pastSorted = filtered.filter(e => new Date(e.date) < TODAY).sort((a, b) => new Date(b.date) - new Date(a.date));
+
+  let combined;
+  if (currentView === "upcoming") combined = upcomingSorted;
+  else if (currentView === "past") combined = pastSorted;
+  else combined = [...upcomingSorted, ...pastSorted];
+
+  const container = document.getElementById("events");
+
+  if (combined.length === 0) {
+    container.innerHTML = `<div class="empty"><h3>No events found</h3><p>Try adjusting your filters or search.</p></div>`;
+  } else {
+    let html = "";
+    let currentYear = null;
+    combined.forEach(e => {
+      const y = e.date.slice(0, 4);
+      if (y !== currentYear) {
+        currentYear = y;
+        html += `<div class="year-divider">${y}</div>`;
+      }
+      html += renderEvent(e);
+    });
+    container.innerHTML = html;
+  }
+
+  document.getElementById("count-all").textContent = eventsData.length;
+  document.getElementById("count-upcoming").textContent = eventsData.filter(e => new Date(e.date) >= TODAY).length;
+  document.getElementById("count-past").textContent = eventsData.filter(e => new Date(e.date) < TODAY).length;
+}
+
+document.getElementById("search").addEventListener("input", e => { filters.search = e.target.value; render(); });
+document.getElementById("filter-type").addEventListener("change", e => { filters.type = e.target.value; render(); });
+document.getElementById("filter-theme").addEventListener("change", e => { filters.theme = e.target.value; render(); });
+document.getElementById("filter-lang").addEventListener("change", e => { filters.lang = e.target.value; render(); });
+document.getElementById("filter-year").addEventListener("change", e => { filters.year = e.target.value; render(); });
+
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    currentView = tab.dataset.view;
+    render();
+  });
+});
+
+populateFilters();
+render();
+</script>
+</body>
+</html>
